@@ -19,10 +19,18 @@ Do not install Python packages globally. Keep the environment local to this repo
 
 `torch` is intentionally not pinned in `pyproject.toml`; ROCm wheels are platform-specific. Install the PyTorch wheel that matches the host ROCm version before running on GPU. On ROCm, AMD GPUs are exposed through the `torch.cuda` API, so the service device is still `cuda:0`.
 
+For Ubuntu 24.04 / Python 3.12 / ROCm 7.2.1:
+
+```bash
+bash scripts/install_rocm_torch.sh
+```
+
+The script runs `uv sync --extra dev --extra rocm` and verifies torch. The `rocm` extra pins AMD ROCm wheels from `repo.radeon.com`.
+
 Verify:
 
 ```bash
-uv run python scripts/check_torch.py
+uv run --extra rocm python scripts/check_torch.py
 ```
 
 If `torch.cuda.is_available()` is false, the service falls back to CPU when `RERANKER_DEVICE=auto` and disables fp16.
@@ -30,7 +38,7 @@ If `torch.cuda.is_available()` is false, the service falls back to CPU when `RER
 ## Run
 
 ```bash
-uv run uvicorn reranker_service.app:app --host 0.0.0.0 --port 8010
+uv run --extra rocm uvicorn reranker_service.app:app --host 0.0.0.0 --port 8010
 ```
 
 Configuration is read from `RERANKER_` environment variables. Start from `.env.example`:

@@ -4,8 +4,16 @@ Bare-metal Ubuntu is the recommended first deployment target. Validate ROCm and 
 
 ## Verify PyTorch/ROCm
 
+Install the ROCm PyTorch wheels after syncing normal project dependencies:
+
 ```bash
-uv run python scripts/check_torch.py
+bash scripts/install_rocm_torch.sh
+```
+
+The script runs `uv sync --extra dev --extra rocm` and verifies torch. The `rocm` extra installs AMD ROCm 7.2.1 wheels for Ubuntu 24.04 / Python 3.12 into the `uv` project environment. Use the same extra on future syncs; otherwise `uv` may resolve a generic CUDA or CPU wheel from transitive dependencies.
+
+```bash
+uv run --extra rocm python scripts/check_torch.py
 ```
 
 Expected GPU path:

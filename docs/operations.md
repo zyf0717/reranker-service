@@ -30,11 +30,11 @@ Model files are stored by Hugging Face/transformers cache settings for the servi
 
 ```bash
 git pull
-uv sync --extra dev
+bash scripts/install_rocm_torch.sh
 sudo systemctl restart bge-reranker
 ```
 
-For ROCm PyTorch changes, install the matching wheel explicitly and rerun `scripts/check_torch.py`.
+For ROCm PyTorch changes, update the `rocm` optional dependencies in `pyproject.toml` and rerun `scripts/check_torch.py`.
 
 ## Rollback
 
