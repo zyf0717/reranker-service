@@ -4,13 +4,13 @@ Bare-metal Ubuntu is the recommended first deployment target. Validate ROCm and 
 
 ## Verify PyTorch/ROCm
 
-Install the ROCm PyTorch wheels after syncing normal project dependencies:
+Install the ROCm backend:
 
 ```bash
-bash scripts/install_rocm_torch.sh
+bash scripts/setup_env.sh --rocm
 ```
 
-The script runs `uv sync --extra dev --extra rocm` and verifies torch. The `rocm` extra installs AMD ROCm 7.2.1 wheels for Ubuntu 24.04 / Python 3.12 into the `uv` project environment. Use the same extra on future syncs; otherwise `uv` may resolve a generic CUDA or CPU wheel from transitive dependencies.
+The script runs `uv sync --extra dev --extra rocm` and verifies torch. The `rocm` extra installs AMD ROCm 7.2.1 wheels for Ubuntu 24.04 / Python 3.12 into the `uv` project environment.
 
 ```bash
 uv run --extra rocm python scripts/check_torch.py
@@ -18,7 +18,7 @@ uv run --extra rocm python scripts/check_torch.py
 
 Expected GPU path:
 
-- `torch.cuda.is_available(): True`
+- `torch cuda api available: True`
 - `device count` greater than zero
 - a visible AMD device name
 
@@ -56,6 +56,13 @@ CPU fallback:
 - `RERANKER_DEVICE=auto` falls back to CPU.
 - fp16 is disabled automatically on CPU.
 - CPU is useful for functional tests, not production latency.
+
+For CPU-only deployment:
+
+```bash
+bash scripts/setup_env.sh --cpu
+RERANKER_DEVICE=cpu uv run --extra cpu uvicorn reranker_service.app:app --host 0.0.0.0 --port 8010
+```
 
 ## Docker Fallback
 

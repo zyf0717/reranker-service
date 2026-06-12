@@ -10,35 +10,41 @@ It does not own LLM serving, llama.cpp builds, vector storage, workflow orchestr
 
 ```bash
 cd ~/repos/reranker-service
-uv sync --extra dev
+bash scripts/setup_env.sh
 ```
 
-Do not install Python packages globally. Keep the environment local to this repo.
+Do not install Python packages globally. Keep the environment local to this repo. The setup script defaults to CPU-only PyTorch.
 
-## ROCm PyTorch
+## PyTorch Backend
 
-`torch` is intentionally not pinned in `pyproject.toml`; ROCm wheels are platform-specific. Install the PyTorch wheel that matches the host ROCm version before running on GPU. On ROCm, AMD GPUs are exposed through the `torch.cuda` API, so the service device is still `cuda:0`.
-
-For Ubuntu 24.04 / Python 3.12 / ROCm 7.2.1:
+Select the backend explicitly:
 
 ```bash
-bash scripts/install_rocm_torch.sh
+bash scripts/setup_env.sh          # CPU, default
+bash scripts/setup_env.sh --rocm   # AMD ROCm 7.2.1, Ubuntu 24.04 / Python 3.12
+bash scripts/setup_env.sh --cuda   # NVIDIA CUDA 13.0 PyTorch wheels
 ```
 
-The script runs `uv sync --extra dev --extra rocm` and verifies torch. The `rocm` extra pins AMD ROCm wheels from `repo.radeon.com`.
+The `cpu`, `rocm`, and `cuda` extras are mutually exclusive. CPU and CUDA use PyTorch indexes; ROCm uses AMD ROCm wheels from `repo.radeon.com`.
+
+Use `scripts/setup_env.sh` or pass one backend extra explicitly. Do not use raw `uv sync --extra dev` for runtime setup; PyPI's Linux torch wheel may include CUDA dependencies.
 
 Verify:
 
 ```bash
+uv run --extra cpu python scripts/check_torch.py
 uv run --extra rocm python scripts/check_torch.py
+uv run --extra cuda python scripts/check_torch.py
 ```
 
-If `torch.cuda.is_available()` is false, the service falls back to CPU when `RERANKER_DEVICE=auto` and disables fp16.
+On ROCm, AMD GPUs are exposed through PyTorch's `torch.cuda` API, so the service device is still `cuda:0`. If no GPU is available, set `RERANKER_DEVICE=cpu`; fp16 is disabled automatically on CPU.
 
 ## Run
 
 ```bash
-uv run --extra rocm uvicorn reranker_service.app:app --host 0.0.0.0 --port 8010
+RERANKER_DEVICE=cpu uv run --extra cpu uvicorn reranker_service.app:app --host 0.0.0.0 --port 8010
+RERANKER_DEVICE=auto uv run --extra rocm uvicorn reranker_service.app:app --host 0.0.0.0 --port 8010
+RERANKER_DEVICE=auto uv run --extra cuda uvicorn reranker_service.app:app --host 0.0.0.0 --port 8010
 ```
 
 Configuration is read from `RERANKER_` environment variables. Start from `.env.example`:
@@ -74,7 +80,7 @@ Response results are sorted by descending raw score and preserve original docume
 With the server running:
 
 ```bash
-uv run python scripts/smoke_test.py --url http://localhost:8010
+uv run --extra cpu python scripts/smoke_test.py --url http://localhost:8010
 ```
 
 ## Control-Plane Usage
@@ -113,6 +119,6 @@ Docker examples are under `deploy/docker`. Bare-metal Ubuntu is the recommended 
 ## Validation
 
 ```bash
-uv run ruff check .
-uv run pytest
+uv run --extra dev --extra cpu ruff check .
+uv run --extra dev --extra cpu pytest
 ```
