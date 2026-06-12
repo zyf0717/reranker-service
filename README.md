@@ -123,8 +123,9 @@ uv run --extra dev --extra cpu ruff check .
 uv run --extra dev --extra cpu pytest
 ```
 
-Run the real model e2e after downloading the model and selecting a backend:
+Run the real model e2e after downloading the model. It defaults to CPU unless `.env` or `E2E_BACKEND` indicates an installed ROCm/CUDA backend:
 
 ```bash
-RUN_E2E_TESTS=1 uv run --extra dev --extra rocm pytest tests/test_e2e.py -s
+RUN_E2E_TESTS=1 uv run --extra dev --extra cpu pytest tests/test_e2e.py -s
+E2E_BACKEND=rocm RUN_E2E_TESTS=1 uv run --extra dev --extra rocm pytest tests/test_e2e.py -s
 ```
