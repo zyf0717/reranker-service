@@ -3,7 +3,7 @@ name = "reranker-service"
 version = "0.1.0"
 description = "Standalone FastAPI service for BAAI/bge-reranker-v2-m3 reranking"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12,<3.13"
 dependencies = [
   "accelerate>=0.33",
   "fastapi>=0.115",
@@ -41,9 +41,14 @@ packages = ["src/reranker_service"]
 [tool.hatch.metadata]
 allow-direct-references = true
 
+[tool.uv]
+environments = [
+  "sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
+
 [tool.ruff]
 line-length = 100
-target-version = "py311"
+target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]

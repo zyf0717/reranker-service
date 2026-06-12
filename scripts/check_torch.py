@@ -11,7 +11,7 @@ def main() -> int:
 
     print(f"torch version: {torch.__version__}")
     print(f"hip version: {getattr(torch.version, 'hip', None)}")
-    print(f"cuda available: {torch.cuda.is_available()}")
+    print(f"torch cuda api available: {torch.cuda.is_available()}")
     print(f"device count: {torch.cuda.device_count()}")
     if torch.cuda.is_available():
         current = torch.cuda.current_device()
