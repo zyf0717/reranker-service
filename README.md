@@ -122,3 +122,9 @@ Docker examples are under `deploy/docker`. Bare-metal Ubuntu is the recommended 
 uv run --extra dev --extra cpu ruff check .
 uv run --extra dev --extra cpu pytest
 ```
+
+Run the real model e2e after downloading the model and selecting a backend:
+
+```bash
+RUN_E2E_TESTS=1 uv run --extra dev --extra rocm pytest tests/test_e2e.py -s
+```

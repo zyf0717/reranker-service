@@ -12,7 +12,7 @@ dependencies = [
   "pydantic>=2.8",
   "pydantic-settings>=2.4",
   "requests>=2.32",
-  "transformers>=4.44",
+  "transformers>=4.44,<5",
   "uvicorn[standard]>=0.30",
 ]
 
@@ -80,3 +80,6 @@ select = ["E", "F", "I", "UP", "B"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+markers = [
+  "e2e: real model end-to-end tests",
+]
