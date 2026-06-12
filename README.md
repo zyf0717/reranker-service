@@ -53,6 +53,28 @@ Configuration is read from `RERANKER_` environment variables. Start from `.env.e
 cp .env.example .env
 ```
 
+`.env.example` defaults to the repo-local model symlink:
+
+```bash
+RERANKER_MODEL_NAME=models/BAAI--bge-reranker-v2-m3
+```
+
+Create that symlink after downloading the model to `~/models`:
+
+```bash
+uv run --extra rocm hf download BAAI/bge-reranker-v2-m3 \
+  --local-dir ~/models/BAAI--bge-reranker-v2-m3
+ln -sfn ~/models/BAAI--bge-reranker-v2-m3 models/BAAI--bge-reranker-v2-m3
+```
+
+For a fresh CPU-only setup without a local model download, set:
+
+```bash
+RERANKER_MODEL_NAME=BAAI/bge-reranker-v2-m3
+RERANKER_DEVICE=cpu
+RERANKER_USE_FP16=false
+```
+
 ## API
 
 ```bash
