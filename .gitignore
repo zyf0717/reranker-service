@@ -14,7 +14,8 @@ dist/
 .env.*
 !.env.example
 *.log
-models/
+models/*
+!models/.gitkeep
 .cache/
 .idea/
 .vscode/
