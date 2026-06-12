@@ -1,0 +1,15 @@
+[Unit]
+Description=BGE Reranker FastAPI Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=%i
+WorkingDirectory=/home/%i/repos/reranker-service
+EnvironmentFile=/home/%i/repos/reranker-service/.env
+ExecStart=/home/%i/repos/reranker-service/.venv/bin/uvicorn reranker_service.app:app --host 0.0.0.0 --port 8010
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

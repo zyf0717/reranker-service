@@ -1,0 +1,17 @@
+services:
+  reranker:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+    ports:
+      - "8010:8010"
+    devices:
+      - /dev/kfd
+      - /dev/dri
+    group_add:
+      - video
+    environment:
+      RERANKER_MODEL_NAME: BAAI/bge-reranker-v2-m3
+      RERANKER_DEVICE: auto
+      RERANKER_USE_FP16: "true"
+      RERANKER_MAX_LENGTH: "1024"
