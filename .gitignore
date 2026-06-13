@@ -20,3 +20,4 @@ models/*
 .idea/
 .vscode/
 .DS_Store
+rebuild-and-restart.sh

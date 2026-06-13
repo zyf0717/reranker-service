@@ -22,7 +22,7 @@ class Settings(BaseSettings):
     max_length: int = Field(default=1024, ge=128, le=8192)
     max_documents: int = Field(default=200, ge=1)
     host: str = "0.0.0.0"
-    port: int = Field(default=8010, ge=1, le=65535)
+    port: int = Field(default=1236, ge=1, le=65535)
     log_level: str = "INFO"
 
     @field_validator("model_name", "host", "log_level")
